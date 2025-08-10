@@ -1,0 +1,132 @@
+{
+  "name": "oagent-vscode",
+  "displayName": "OAgent",
+  "description": "OAgent AI Code Assistant - Your intelligent coding companion",
+  "version": "0.1.0",
+  "publisher": "your-name",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": ["Other", "Machine Learning", "Snippets"],
+  "keywords": ["ai", "assistant", "code", "completion", "chat", "openai"],
+  "activationEvents": [
+    "onCommand:oagent.openChat",
+    "onCommand:oagent.analyzeCode",
+    "onCommand:oagent.explainCode",
+    "onCommand:oagent.generateCode"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "oagent.openChat",
+        "title": "Open Chat",
+        "category": "OAgent"
+      },
+      {
+        "command": "oagent.analyzeCode",
+        "title": "Analyze Selected Code",
+        "category": "OAgent"
+      },
+      {
+        "command": "oagent.explainCode",
+        "title": "Explain Selected Code",
+        "category": "OAgent"
+      },
+      {
+        "command": "oagent.generateCode",
+        "title": "Generate Code",
+        "category": "OAgent"
+      },
+      {
+        "command": "oagent.reviewCode",
+        "title": "Review Selected Code",
+        "category": "OAgent"
+      },
+      {
+        "command": "oagent.optimizeCode",
+        "title": "Optimize Selected Code",
+        "category": "OAgent"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "when": "editorHasSelection",
+          "command": "oagent.analyzeCode",
+          "group": "oagent@1"
+        },
+        {
+          "when": "editorHasSelection",
+          "command": "oagent.explainCode",
+          "group": "oagent@2"
+        },
+        {
+          "when": "editorHasSelection",
+          "command": "oagent.reviewCode",
+          "group": "oagent@3"
+        },
+        {
+          "when": "editorHasSelection",
+          "command": "oagent.optimizeCode",
+          "group": "oagent@4"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "oagent.analyzeCode",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "oagent.explainCode",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "oagent.reviewCode",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "oagent.optimizeCode",
+          "when": "editorHasSelection"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "OAgent",
+      "properties": {
+        "oagent.apiUrl": {
+          "type": "string",
+          "default": "http://localhost:3000/api",
+          "description": "OAgent backend API URL"
+        },
+        "oagent.defaultModel": {
+          "type": "string",
+          "default": "gpt-3.5-turbo",
+          "description": "Default AI model to use"
+        },
+        "oagent.autoIncludeContext": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically include surrounding code context"
+        },
+        "oagent.contextLines": {
+          "type": "number",
+          "default": 10,
+          "description": "Number of context lines to include around selection"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -w -p ./",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.4.0",
+    "ts-loader": "^9.5.1",
+    "@vscode/vsce": "^2.22.0"
+  }
+}
